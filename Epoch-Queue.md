@@ -2,7 +2,7 @@
 
 Epoch Queue is an array where its index represents time (epoch time), _t<sub>i</sub>_, which is always increasing. Its value represents reference counts at _t<sub>i</sub>_.
 
-In the following code, when _GetContext()_ is called, the reference count at that epoch time is incremented by 1. Note that this requires a lock for a brief time, but after this, any _Get()_s on any hashtables are lock-free. 
+In the following code, when _GetContext()_ is called, the reference count at that epoch time is incremented by 1. Note that this requires a lock for a brief time, but after this, any _Get()_ calls on any hashtables are lock-free. 
 ```cpp
     L4::LocalMemory::HashTableService service;
 
